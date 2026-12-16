@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Mohamed - CV</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#14172b;--mute:#4a4f66;--line:#d9dbe6;--accent:#4b34d6}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#e9eaf2}
+body{margin:0;font:9.6pt/1.3 Arial,Helvetica,sans-serif;color:var(--ink)}
+.bar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+.bar button,.bar a{font:600 .9rem Arial,sans-serif;min-height:40px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar a{background:#fff;color:var(--ink)}
+.page{max-width:210mm;margin:18px auto;background:#fff;padding:16mm;box-shadow:0 8px 30px -12px rgba(20,23,43,.35)}
+h1{font-size:22pt;line-height:1.1;margin:0}
+.title{font-size:12pt;color:var(--accent);font-weight:700;margin:3px 0 6px}
+.contact{display:flex;flex-wrap:wrap;gap:1px 14px;font-size:9.5pt;color:var(--mute)}
+.contact a,.links a{color:inherit;text-decoration:none}
+h2{font-size:11pt;letter-spacing:.05em;text-transform:uppercase;margin:9px 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--ink);break-after:avoid}
+h3{font-size:10.5pt;margin:0;break-after:avoid}
+p{margin:0 0 4px}
+.job,.proj{margin-bottom:7px}
+li{break-inside:avoid}
+.keep{break-inside:avoid}
+.org{color:var(--mute);margin-bottom:2px}
+.links{color:var(--mute);font-size:9.5pt;margin:1px 0 2px}
+ul{margin:2px 0 0;padding-left:17px}
+li{margin-bottom:0}
+.lk{white-space:nowrap}
+.links .demo,.links .demo a{color:var(--accent);font-weight:700}
+.links .demo b{color:#000;font-weight:700}
+.links .demo a{text-decoration:underline;text-underline-offset:2px}
+.stack{color:var(--mute);font-size:9.5pt;margin-top:2px}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+  html{background:#fff}
+  .bar{display:none}
+  .page{margin:0;max-width:none;padding:0;box-shadow:none}
+}
+@media (max-width:600px){.page{margin:0;padding:18px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="print" type="button">Save as PDF</button>
+  <a href="index.html">Back to portfolio</a>
+</div>
+<main class="page" id="cv"></main>
+
+<script src="site-data.js"></script>
+<script>
+if (typeof SITE === "undefined") {
+  document.body.innerHTML = '<div style="font:16px/1.5 Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#14172b"><h2>site-data.js was not found</h2><p>This page reads its content from <b>site-data.js</b>. Upload <b>index.html</b>, <b>cv.html</b> and <b>site-data.js</b> together in the same folder, then reload.</p></div>';
+  throw new Error("site-data.js missing");
+}
+</script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = SITE.profile, c = SITE.contact;
+const link = u => `<a href="${esc(u)}">${esc(u)}</a>`;
+
+/* ATS-friendly: one column, no tables or icons, standard headings, full URLs as plain text */
+const contact = [
+  P.location && `<span>${esc(P.location)}</span>`,
+  c.phone    && `<span>Phone: <a href="tel:${esc(c.phone)}">${esc(c.phoneText || c.phone)}</a></span>`,
+  c.email    && `<span>Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></span>`,
+  c.linkedin && `<span>LinkedIn: ${link(c.linkedin)}</span>`,
+  c.github   && `<span>GitHub: ${link(c.github)}</span>`
+].filter(Boolean).join("");
+
+const jobs = SITE.experience.map(j => `
+  <div class="job">
+    <h3>${esc(j.role)}</h3>
+    <div class="org">${esc(j.org)} | ${esc(j.when)}</div>
+    <ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    ${(j.links || []).map(l => `<div class="links"><span class="demo"><b>${esc(l.label)}:</b> ${link(l.url)}</span></div>`).join("")}
+  </div>`).join("");
+
+const projects = SITE.projects.filter(p => p.cv && p.cv.length && !p.cvSkip).map(p => {
+  const links = [p.demo && `<span class="demo"><b>Live demo:</b> ${link(p.demo)}</span>`, p.repo && `Code: ${link(p.repo)}`].filter(Boolean).map(x => `<span class="lk">${x}</span>`).join(" | ");
+  return `
+  <div class="proj">
+    <h3>${esc(p.title)}${p.stack ? " | " + esc(p.stack.join(", ")) : ""}</h3>
+    ${links ? `<div class="links">${links}</div>` : ""}
+    <ul>${(p.cv || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  </div>`;
+}).join("");
+
+const skills = SITE.skills.map(g => `<p><b>${esc(g.group)}:</b> ${esc(g.items.join(", "))}</p>`).join("") + `<p><b>Languages:</b> ${esc(P.languages)}</p>`;
+
+const edu = P.education.map(e => `<p><b>${esc(e.name)}</b>, ${esc(e.where)} | ${esc(e.when)}${e.note ? " (" + esc(e.note) + ")" : ""}</p>`).join("");
+const training = P.training.map(t => `<p><b>${esc(t.name)}</b>, ${esc(t.where)}${t.when ? " | " + esc(t.when) : ""}</p>`).join("");
+
+document.getElementById("cv").innerHTML = `
+  <h1>${esc(P.name)}</h1>
+  <div class="title">${esc(P.title)}</div>
+  <div class="contact">${contact}</div>
+  <h2>Professional Summary</h2><p>${esc(P.summary)}</p>
+  <h2>Education</h2>${edu}
+  <h2>Technical Skills</h2><div class="skills">${skills}</div>
+  <h2>Work Experience</h2>${jobs}
+  <h2>Projects</h2>${projects}
+  <section class="keep"><h2>Training and Scholarships</h2>${training}</section>`;
+
+document.title = `${P.name} - CV`;
+document.getElementById("print").onclick = () => window.print();
+/* "Download CV" on the site links here with ?print, which opens the print dialog (choose Save as PDF) */
+if (location.search.includes("print")) setTimeout(() => window.print(), 400);
+</script>
+</body>
+</html>

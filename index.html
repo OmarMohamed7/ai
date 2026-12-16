@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omar Mohamed · AI Engineer · LLM Agents &amp; RAG</title>
-<meta name="description" content="AI Engineer in Cairo, Egypt. I build and deploy LLM agents and RAG systems with LangGraph and MCP, and the evaluation and tracing around them. 5+ years of production mobile and backend engineering.">
+<meta name="description" content="AI Engineer in Cairo, Egypt. I build and deploy LLM agents and RAG systems with LangGraph and MCP, and the evaluation and tracing around them. 5+ years as a software engineer shipping mobile and backend systems.">
 <meta property="og:title" content="Omar Mohamed · AI Engineer">
 <meta property="og:description" content="Multi-agent systems, RAG and evaluation, backed by 5+ years of production software engineering.">
 <meta property="og:type" content="website">
@@ -20,14 +20,18 @@
   --ink:#F2F4FA; --soft:#A2AAC2; --line:rgba(255,255,255,.1);
   --a1:#7C5CFF; --a2:#22D3EE; --a3:#FF6BD6; --hold:#FFB020; --ok:#34D399;
   --glow:rgba(124,92,255,.32);
+  --p1:#6A4DFF; --p2:#1688AB;
+  --btn:rgba(255,255,255,.07); --btn-bd:rgba(255,255,255,.3);
 }
 [data-theme="light"]{
   --bg:#F6F7FC; --bg2:#ECEEF8; --card:rgba(255,255,255,.8); --card-b:rgba(20,24,50,.12);
   --ink:#12162B; --soft:#505979; --line:rgba(20,24,50,.13);
   --a1:#5B3DF5; --a2:#0A7C97; --a3:#D6409F; --hold:#B97700; --ok:#047857;
   --glow:rgba(91,61,245,.22);
+  --p1:#5B3DF5; --p2:#0A7C97;
+  --btn:#FFFFFF; --btn-bd:rgba(20,24,50,.3);
 }
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "Sora",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
 a{color:inherit}
@@ -61,8 +65,8 @@ header.top{position:sticky;top:12px;z-index:50;margin-top:16px}
 .nav-contact:empty{display:none}
 .navbar nav .nav-contact a{color:var(--ink);font-weight:600;border:1px solid var(--card-b)}
 .navbar nav .nav-contact a:hover{background:linear-gradient(100deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
-#theme{flex:none;border:1px solid var(--card-b);background:transparent;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:grid;place-items:center;margin-left:4px}
-#theme:hover{background:var(--card-b)}
+#theme{flex:none;border:1.5px solid var(--btn-bd);background:var(--btn);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;margin-left:4px;transition:background .2s,color .2s,transform .2s}
+#theme:hover{background:var(--ink);color:var(--bg);transform:rotate(18deg)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:72px 0 56px}
@@ -76,9 +80,11 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px
 .role{margin:14px 0 0;font-weight:600;color:var(--ink)}
 .lede{color:var(--soft);font-size:1.05rem;max-width:52ch;margin:12px 0 0}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;border:1px solid var(--card-b);background:var(--card);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;color:var(--ink)}
-.btn:hover{transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(100deg,var(--a1),var(--a2));border-color:transparent;color:#fff;box-shadow:0 10px 28px -8px var(--glow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;line-height:1;white-space:nowrap;border:1.5px solid var(--btn-bd);background:var(--btn);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.primary{background:linear-gradient(100deg,var(--p1),var(--p2));border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px var(--glow)}
+.btn.primary:hover{background:linear-gradient(100deg,var(--p1),var(--p2));color:#fff;border-color:transparent;filter:brightness(1.1);box-shadow:0 14px 30px -10px var(--glow)}
 .hero-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:.92rem}
 .hero-links a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 .hero-links a:hover{color:var(--ink);border-color:var(--a2)}
@@ -108,7 +114,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px
 .highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:24px}
 .hl{border:1px solid var(--card-b);border-radius:18px;background:var(--card);padding:18px 20px;}
 .edu-line{margin:8px 0 0;color:var(--soft);font-size:.95rem}
-.edu-line span{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.8rem;color:#fff;background:linear-gradient(100deg,var(--a1),var(--a2))}
+.edu-line span{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.8rem;color:#fff;background:linear-gradient(100deg,var(--p1),var(--p2))}
 .hl.feature{border-color:transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(100deg,var(--a1),var(--a2),var(--a3)) border-box;border:1.5px solid transparent;box-shadow:0 14px 34px -18px var(--glow)}
 .hl b{display:block;font-size:1.25rem;letter-spacing:-.02em;line-height:1.25}
 .hl span{display:block;color:var(--soft);font-size:.85rem;margin-top:4px;line-height:1.4}
@@ -136,7 +142,7 @@ section{padding:88px 0 8px}
 .stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
 .stack span{font-size:.78rem;padding:4px 11px;border-radius:999px;border:1px solid var(--card-b);background:var(--card);color:var(--ink)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.links .btn{padding:9px 18px;font-size:.86rem}
+.links .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 .tile.minor h3{font-size:1.08rem}
 .tile.minor a.more{font-weight:600;font-size:.9rem;color:var(--a2);text-decoration:none}
 .tile.minor a.more:hover{text-decoration:underline}
@@ -146,8 +152,8 @@ section{padding:88px 0 8px}
 .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent)}
 .job{position:relative;padding:0 0 34px 44px}
 .job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:3px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
-.job.now::before{border-color:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 20%,transparent)}
+.job::before{content:"";position:absolute;left:2px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
+.job.now::before{background:var(--ok);border-color:var(--ok);animation:ping 2.4s infinite}
 .job .when{font-size:.84rem;color:var(--soft);margin:0}
 .job h3{margin:2px 0 2px;font-size:1.2rem;letter-spacing:-.01em}
 .job .org{color:var(--a2);font-weight:600;font-size:.95rem;margin:0 0 8px}
@@ -205,7 +211,7 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
   section{padding-top:64px}
   .sec-head{margin-bottom:26px}
 }
-@media (max-width:520px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.contact-grid{grid-template-columns:1fr}.hero .cta .btn{flex:1 1 0}.links .btn{flex:1 1 auto}}
 @media print{
   .aurora,.grid-bg,#progress,header.top,.graph{display:none}
   body{background:#fff;color:#000}
@@ -246,8 +252,8 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
         <span class="badge"><b></b>Available for AI Engineer roles</span>
         <h1 id="headline">I build AI agents that <span class="grad">work in production.</span></h1>
         <p class="role">AI Engineer · LLM agents, RAG and evaluation</p>
-        <p class="edu-line"><span>M.Sc.</span> Machine Learning &amp; Data Science, Cairo University (in progress)</p>
-        <p class="lede">I design, build and deploy LLM agents and RAG systems: multi-agent workflows with LangGraph and MCP, retrieval pipelines, and the tracing and evaluation around them. More than five years of production mobile and backend engineering means the AI features I build are made to ship, not just to demo.</p>
+        <p class="edu-line"><span>M.Sc.</span> Data Science and AI, Cairo University (in progress)</p>
+        <p class="lede">I design, build and deploy LLM agents and RAG systems: multi-agent workflows with LangGraph and MCP, retrieval pipelines, and the tracing and evaluation around them. More than five years as a software engineer shipping mobile and backend systems means the AI features I build are made to ship, not just to demo.</p>
         <div class="cta" id="hero-cta"></div>
         <div class="hero-links" id="hero-links"></div>
       </div>
@@ -278,8 +284,8 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
     </div>
 
     <div class="highlights reveal">
-      <div class="hl feature"><b>M.Sc. in progress</b><span>Machine Learning &amp; Data Science, Cairo University</span></div>
-      <div class="hl"><b>5+ years</b><span>of mobile and backend engineering in production</span></div>
+      <div class="hl feature"><b>M.Sc. in progress</b><span>Data Science and AI, Cairo University</span></div>
+      <div class="hl"><b>5+ years</b><span>as a Software Engineer, shipping mobile and backend systems</span></div>
       <div class="hl"><b>1M+ users</b><span>on the Tameeni app I led mobile development for</span></div>
       <div class="hl"><b>2 live demos</b><span>of deployed multi-agent AI systems</span></div>
     </div>
@@ -295,7 +301,7 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
 
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Experience</h2><p>From mobile and backend engineering into AI engineering.</p></div>
+    <div class="sec-head reveal"><h2>Experience</h2><p>From software engineering into AI engineering.</p></div>
     <ol class="timeline" id="timeline"></ol>
   </div>
 </section>
@@ -311,17 +317,9 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
   <div class="wrap">
     <div class="sec-head reveal"><h2>About</h2></div>
     <div class="two">
-      <div class="tile reveal">
-        <p>I started as a mobile and full-stack engineer, building Flutter apps and Python backends for fintech, insurance and enterprise clients. That background means I think about deployment, monitoring and maintainability from the first day of an AI project.</p>
-        <p>At Rasan I built an end-to-end RAG chatbot pipeline for the Tameeni app, and that moved me toward AI engineering full time. Today I focus on agent architectures, retrieval and evaluation, and I am completing an M.Sc. in Machine Learning &amp; Data Science.</p>
-      </div>
+      <div class="tile reveal" id="about-text"></div>
       <div class="tile reveal" style="--d:.1s">
-        <div class="edu">
-          <div><b>M.Sc. Machine Learning &amp; Data Science</b><span>Cairo University · in progress</span></div>
-          <div><b>Data Science program</b><span>ALX</span></div>
-          <div><b>Location</b><span>Cairo, Egypt</span></div>
-          <div><b>Languages</b><span>Arabic (native), English</span></div>
-        </div>
+        <div class="edu" id="edu-list"></div>
       </div>
     </div>
   </div>
@@ -340,150 +338,29 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
 <footer>Omar Mohamed · Cairo, Egypt</footer>
 
 <script>
-/* ============================================================
-   EDIT HERE. Every link and project on the page comes from this
-   object. Leave a value as "" and it is hidden.
-   ============================================================ */
-const SITE = {
-  contact: {
-    email:    "engomar.mohamed7@gmail.com",
-    phone:    "+201004709870",        // used for the tel: link
-    phoneText:"+20 100 470 9870",     // how it is shown on the page
-    linkedin: "https://www.linkedin.com/in/omar-mohamed-476963112",
-    github:   "https://github.com/OmarMohamed7",
-    cv:       ""                      // public link to your CV PDF, e.g. a Drive link set to "Anyone with the link"
-  },
-  projects: [
-    {
-      size: "span6 split",
-      title: "Insurance Claims Triage",
-      kind: "LangGraph pipeline · live on Google Cloud Run",
-      summary: "A multi-step pipeline that triages insurance claims: it extracts structured data from raw submissions, scores fraud risk, checks policy coverage, and sends each claim to an automated decision or a human reviewer.",
-      facts: [
-        "Five-step LangGraph workflow: Intake, Fraud Risk, Policy Retrieval, Adjudication and Human Escalation. LLMs run only where needed and the rest is rule-based, so every decision stays auditable",
-        "Fraud risk comes from an XGBoost classifier; policy retrieval is hybrid Qdrant and BM25 search over policy documents",
-        "Asks the claimant for missing fields, pauses, and resumes from a Postgres checkpoint",
-        "Has evaluation scripts for retrieval, extraction, clarification and RAGAS"
-      ],
-      flow: true,
-      stack: ["LangGraph","XGBoost","Qdrant","BM25","FastAPI","Streamlit","Postgres","Cloud Run"],
-      demo: "https://claims-ui-359388058343.europe-west1.run.app/",
-      repo: "https://github.com/OmarMohamed7/claims-triage"
-    },
-    {
-      size: "span3",
-      title: "Learning Coach",
-      kind: "LangGraph multi-agent assistant · live on Render",
-      summary: "Plans a curriculum, waits for human approval, then teaches and quizzes. Runs pause and resume because state is checkpointed in Postgres.",
-      facts: [
-        "Five-step workflow: Curriculum Planner, Human Approval, Explainer, Quiz Generator, Progress Coach",
-        "PostgreSQL checkpointing for pause and resume, plus agent versioning",
-        "MCP tool servers for filesystem and memory access",
-        "Delegates to a CrewAI agent across frameworks (A2A), traced with Langfuse"
-      ],
-      stack: ["LangGraph","MCP","A2A","CrewAI","PostgreSQL","Langfuse","Chainlit"],
-      demo: "https://learning-coach-g7go.onrender.com/",
-      repo: "https://github.com/OmarMohamed7/Learning-Coach"
-    },
-    {
-      size: "span3",
-      title: "Research Assistant",
-      kind: "GraphRAG built from scratch · in progress",
-      summary: "My own implementation of Microsoft's GraphRAG architecture over 148 machine learning papers. It answers questions with citations to the paper and page.",
-      facts: [
-        "Built from the full text of arXiv papers: the PDFs are parsed, chunked and embedded with BGE-M3 into Neo4j. A local LLM extracts entities and relationships, which are merged into a knowledge graph (442 entities and 359 relationships so far, from 5 papers)",
-        "Questions are answered by local search (closest passages plus the graph facts around their entities) or global search (summaries of detected communities), with a local Llama 3.1 model writing the answer",
-        "On a 15-question test set, 90% of answers cited a valid source and 67% were correct, at about 7.5 seconds per answer"
-      ],
-      stack: ["GraphRAG","Neo4j","Ollama","BGE-M3","FastAPI","Pydantic","Python"],
-      demo: "",
-      repo: "https://github.com/OmarMohamed7/research-assistant-graph-rag"
-    },
-    {
-      size: "span3",
-      title: "E-Learning Platform with HLS Streaming",
-      kind: "Mobile and backend · in progress",
-      summary: "A Flutter e-learning app that plays video with HTTP Live Streaming, backed by a FastAPI service that prepares the video for adaptive playback.",
-      facts: [
-        "FFmpeg converts each video into HLS segments at several qualities",
-        "The player offers Auto, 720p, 360p and 240p, so playback adapts to the network",
-        "Flutter client with Riverpod state management",
-        "FastAPI backend with PostgreSQL"
-      ],
-      stack: ["Flutter","Riverpod","FastAPI","PostgreSQL","FFmpeg","HLS"],
-      demo: "",
-      repo: "https://github.com/OmarMohamed7/e-learning-app"
-    },
-    {
-      size: "span3", minor: true,
-      title: "Agent evaluation with DeepEval",
-      kind: "Evaluation",
-      summary: "A customer-support refund agent built with LangChain and Postgres, then evaluated with DeepEval.",
-      repo: "https://github.com/OmarMohamed7/AI-Agent-Evaluation"
-    },
-    {
-      size: "span3", minor: true,
-      title: "Multi-server MCP agent",
-      kind: "MCP",
-      summary: "An agent connected to a stdio math server and a streamable-HTTP weather server, with FAISS-based semantic tool selection.",
-      repo: ""
-    }
-  ],
-  experience: [
-    {
-      now: true,
-      when: "May 2026 – Present",
-      role: "Mobile Developer, Flutter (Contract)",
-      org: "ESC Tech Hub",
-      points: [
-        "Building the Flutter app for a ride-hailing platform, with live location tracking over SignalR"
-      ]
-    },
-    {
-      when: "Dec 2024 – May 2026",
-      role: "Senior Software Engineer, Flutter",
-      org: "Rasan · Tameeni insurance aggregator",
-      points: [
-        "Built an end-to-end pipeline for a RAG chatbot feature and tested the AI features added to the app",
-        "Led mobile application development for Tameeni, which serves over a million active users"
-      ]
-    },
-    {
-      when: "2024 – 2025",
-      role: "Senior Mobile Developer (Freelance)",
-      org: "ESC Tech Hub",
-      points: ["Built an EMV card processing MVP for SUNMI POS devices"]
-    },
-    {
-      when: "May 2021 – Dec 2024",
-      role: "Software Engineer, Full-Stack",
-      org: "Shelter Technology",
-      points: [
-        "Built Python backend services and the Flutter clients that consumed them",
-        "Led a team of 2 engineers",
-        "Shipped apps including LA7 Fitness, ABSI and Wee In"
-      ]
-    }
-  ],
-  skills: [
-    { group: "Agents and LLMs", items: ["LangGraph","LangChain","MCP","A2A","CrewAI","DSPy","Ollama"] },
-    { group: "Retrieval", items: ["RAG","Graph RAG","Qdrant","Pinecone","FAISS"] },
-    { group: "Evaluation and tracing", items: ["DeepEval","Langfuse","LangSmith"] },
-    { group: "Machine learning", items: ["Python","XGBoost","scikit-learn"] },
-    { group: "Backend", items: ["Python","FastAPI","PostgreSQL","Supabase"] },
-    { group: "Mobile", items: ["Flutter","Dart","Riverpod","Kotlin","SignalR (real-time)","HLS video streaming"] }
-  ]
-};
-
+</script>
+<script src="site-data.js"></script>
+<script>
+if (typeof SITE === "undefined") {
+  document.body.innerHTML = '<div style="font:16px/1.5 Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#14172b"><h2>site-data.js was not found</h2><p>This page reads its content from <b>site-data.js</b>. Upload <b>index.html</b>, <b>cv.html</b> and <b>site-data.js</b> together in the same folder, then reload.</p></div>';
+  throw new Error("site-data.js missing");
+}
+</script>
+<script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P = SITE.profile;
+document.getElementById("about-text").innerHTML = P.about.map(t => `<p>${esc(t)}</p>`).join("");
+document.getElementById("edu-list").innerHTML =
+  P.education.map(e => `<div><b>${esc(e.name)}</b><span>${esc(e.where)}${e.when ? " · " + esc(e.when) : ""}${e.note ? " · " + esc(e.note) : ""}</span></div>`).join("") +
+  `<div><b>Location</b><span>${esc(P.location)}</span></div><div><b>Languages</b><span>${esc(P.languages)}</span></div>`;
 const c = SITE.contact;
 const ext = 'target="_blank" rel="noopener"';
 
 /* hero actions */
 document.getElementById("hero-cta").innerHTML =
   `<a class="btn primary" href="#projects">View projects</a>` +
-  (c.cv ? `<a class="btn" href="${esc(c.cv)}" ${ext}>Download CV</a>` : `<a class="btn" href="#contact">Contact me</a>`);
+  (c.cv ? `<a class="btn" href="${esc(c.cv)}">Download CV</a>` : `<a class="btn" href="#contact">Contact me</a>`);
 document.getElementById("hero-links").innerHTML = [
   c.email    && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
   c.phone    && `<a href="tel:${esc(c.phone)}">${esc(c.phoneText || c.phone)}</a>`,
@@ -531,7 +408,7 @@ document.getElementById("bento").innerHTML = SITE.projects.map((p,i) => {
   if (p.minor) return `
     <article class="tile minor ${p.size} reveal" ${d}>
       <p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
-      ${p.repo ? `<a class="more" href="${esc(p.repo)}" ${ext}>View code</a>` : ""}
+      <p>${p.demo ? `<a class="more" href="${esc(p.demo)}" ${ext}>Live demo</a> &nbsp; ` : ""}${p.repo ? `<a class="more" href="${esc(p.repo)}" ${ext}>View code</a>` : ""}</p>
     </article>`;
   return `
     <article class="tile ${p.size} reveal" ${d}>
