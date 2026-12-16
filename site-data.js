@@ -94,7 +94,7 @@ const SITE = {
       repo: "https://github.com/OmarMohamed7/research-assistant-graph-rag"
     },
     {
-      size: "span3",
+      size: "span6 wide",
       title: "E-Learning Platform with HLS Streaming",
       kind: "Mobile and backend · in progress",
       summary: "A Flutter e-learning app that plays video with HTTP Live Streaming, backed by a FastAPI service that prepares the video for adaptive playback.",
@@ -112,6 +112,19 @@ const SITE = {
 ],
       demo: "",
       repo: "https://github.com/OmarMohamed7/e-learning-app"
+    },
+    {
+      size: "span2", minor: true,
+      title: "Customer Support Refund Agent - Agent Evaluation",
+      kind: "Evaluation",
+      summary: "A customer-support refund agent built with LangChain and Postgres, then evaluated with DeepEval.",
+      stack: ["LangChain","PostgreSQL","Ollama","DeepEval"],
+      cv: [
+        "Built a refund agent that checks purchase history in PostgreSQL, applies a 30-day policy, calculates full or partial refunds, and opens a ticket only after every validation passes.",
+        "Took customer identity from trusted context, not message text, and tested against prompt injection.",
+        "Evaluated with DeepEval over 5 scenarios: 92% Task Completion, 88% Tool Correctness, 84% Argument Correctness (small test set)."
+      ],
+      repo: "https://github.com/OmarMohamed7/AI-Agent-Evaluation"
     },
     {
       size: "span2", minor: true,
@@ -142,7 +155,7 @@ const SITE = {
       repo: "https://github.com/OmarMohamed7/mini-rag"
     },
     {
-      size: "span2", minor: true,
+      size: "span3", minor: true,
       title: "Agentic Retail Intelligence Platform",
       kind: "Agents",
       summary: "A multi-agent workflow that routes retail questions across RAG, SQL and hybrid retrieval.",
@@ -154,19 +167,6 @@ const SITE = {
 ],
       demo: "",
       repo: "https://github.com/OmarMohamed7/retail-ai-agent"
-    },
-    {
-      size: "span3", minor: true,
-      title: "Customer Support Refund Agent - Agent Evaluation",
-      kind: "Evaluation",
-      summary: "A customer-support refund agent built with LangChain and Postgres, then evaluated with DeepEval.",
-      stack: ["LangChain","PostgreSQL","Ollama","DeepEval"],
-      cv: [
-        "Built a refund agent that checks purchase history in PostgreSQL, applies a 30-day policy, calculates full or partial refunds, and opens a ticket only after every validation passes.",
-        "Took customer identity from trusted context, not message text, and tested against prompt injection.",
-        "Evaluated with DeepEval over 5 scenarios: 92% Task Completion, 88% Tool Correctness, 84% Argument Correctness (small test set)."
-      ],
-      repo: "https://github.com/OmarMohamed7/AI-Agent-Evaluation"
     },
     {
       size: "span3", minor: true,

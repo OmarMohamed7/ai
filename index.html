@@ -61,6 +61,8 @@ header.top{position:sticky;top:12px;z-index:50;margin-top:16px}
 .navbar nav{display:flex;gap:4px;align-items:center;margin-left:auto;min-width:0}
 .navbar nav a{text-decoration:none;color:var(--soft);font-size:.88rem;padding:7px 13px;border-radius:999px;transition:background .2s,color .2s}
 .navbar nav a:hover,.navbar nav a.active{color:var(--ink);background:var(--card-b)}
+.navbar nav a.cvlink{color:var(--ink);font-weight:700;border:1.5px solid var(--btn-bd);padding:6px 15px;margin-left:4px}
+.navbar nav a.cvlink:hover{background:linear-gradient(100deg,var(--p1),var(--p2));border-color:transparent;color:#fff}
 .nav-contact{display:flex;gap:6px;align-items:center;margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
 .nav-contact:empty{display:none}
 .navbar nav .nav-contact a{color:var(--ink);font-weight:600;border:1px solid var(--card-b)}
@@ -143,9 +145,11 @@ section{padding:88px 0 8px}
 .stack span{font-size:.78rem;padding:4px 11px;border-radius:999px;border:1px solid var(--card-b);background:var(--card);color:var(--ink)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .links .btn{min-height:42px;padding:0 20px;font-size:.88rem}
+.tile.minor{padding:24px}
 .tile.minor h3{font-size:1.08rem}
-.tile.minor a.more{font-weight:600;font-size:.9rem;color:var(--a2);text-decoration:none}
-.tile.minor a.more:hover{text-decoration:underline}
+.tile.minor .links .btn{min-height:38px;padding:0 16px;font-size:.84rem}
+.tile.wide ul{columns:2;column-gap:40px}
+.tile.wide li{break-inside:avoid}
 
 /* experience timeline: a real sequence */
 .timeline{position:relative;margin:0;padding:0;list-style:none}
@@ -198,6 +202,8 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
   .highlights{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr}
   .span4,.span3,.span2,.span6{grid-column:auto}
+  .tile.wide ul{columns:1}
+  .navbar nav a.cvlink{order:-1;margin:0 4px 0 0}
   .skills,.two{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr 1fr}
   .nav-contact{display:none}
@@ -240,6 +246,7 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact" class="keep">Contact</a>
+        <a href="#" id="nav-cv" class="cvlink" hidden>CV</a>
         <span class="nav-contact" id="nav-contact"></span>
       </nav>
       <button id="theme" aria-label="Switch between dark and light theme">☾</button>
@@ -357,6 +364,13 @@ document.getElementById("edu-list").innerHTML =
 const c = SITE.contact;
 const ext = 'target="_blank" rel="noopener"';
 
+/* header CV link */
+if (c.cv) {
+  const cvLink = document.getElementById("nav-cv");
+  cvLink.href = c.cv; cvLink.hidden = false;
+  if (/\.pdf$/i.test(c.cv)) cvLink.setAttribute("download", "");
+}
+
 /* hero actions */
 document.getElementById("hero-cta").innerHTML =
   `<a class="btn primary" href="#projects">View projects</a>` +
@@ -405,11 +419,17 @@ const CLAIMS_FLOW = `
 /* projects */
 document.getElementById("bento").innerHTML = SITE.projects.map((p,i) => {
   const d = `style="--d:${(i%3)*.08}s"`;
-  if (p.minor) return `
+  if (p.minor) {
+    const acts = [
+      p.demo && `<a class="btn primary" href="${esc(p.demo)}" ${ext}>Live demo</a>`,
+      p.repo && `<a class="btn" href="${esc(p.repo)}" ${ext}>View code</a>`
+    ].filter(Boolean).join("");
+    return `
     <article class="tile minor ${p.size} reveal" ${d}>
       <p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
-      <p>${p.demo ? `<a class="more" href="${esc(p.demo)}" ${ext}>Live demo</a> &nbsp; ` : ""}${p.repo ? `<a class="more" href="${esc(p.repo)}" ${ext}>View code</a>` : ""}</p>
+      ${acts ? `<div class="links">${acts}</div>` : ""}
     </article>`;
+  }
   return `
     <article class="tile ${p.size} reveal" ${d}>
       <p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
