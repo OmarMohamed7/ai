@@ -80,6 +80,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 .grad,.grad .w{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .role{margin:14px 0 0;font-weight:600;color:var(--ink)}
+.role-sub{display:block;margin-top:2px;font-weight:400;font-size:.95rem;color:var(--soft)}
 .lede{color:var(--soft);font-size:1.05rem;max-width:52ch;margin:12px 0 0}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;line-height:1;white-space:nowrap;border:1.5px solid var(--btn-bd);background:var(--btn);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
@@ -147,7 +148,9 @@ section{padding:88px 0 8px}
 .links .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 .tile.minor{padding:24px}
 .tile.minor h3{font-size:1.08rem}
-.tile.minor .links .btn{min-height:38px;padding:0 16px;font-size:.84rem}
+.tile.minor .links{flex-wrap:nowrap}
+.tile.minor .links .btn{min-height:36px;padding:0 15px;font-size:.84rem}
+.tile.minor.span2 .sum{min-height:4.95em}
 .tile.wide ul{columns:2;column-gap:40px}
 .tile.wide li{break-inside:avoid}
 
@@ -204,6 +207,7 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
   .span4,.span3,.span2,.span6{grid-column:auto}
   .tile.wide ul{columns:1}
   .navbar nav a.cvlink{order:-1;margin:0 4px 0 0}
+  .tile.minor.span2 .sum{min-height:0}
   .skills,.two{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr 1fr}
   .nav-contact{display:none}
@@ -258,35 +262,38 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:.86rem;text-align:center;
       <div>
         <span class="badge"><b></b>Available for AI Engineer roles</span>
         <h1 id="headline">I build AI agents that <span class="grad">work in production.</span></h1>
-        <p class="role">AI Engineer · LLM agents, RAG and evaluation</p>
+        <p class="role">Senior Software Engineer | AI Engineer<span class="role-sub">LLM agents, RAG and evaluation</span></p>
         <p class="edu-line"><span>M.Sc.</span> Data Science and AI, Cairo University (in progress)</p>
         <p class="lede">I design, build and deploy LLM agents and RAG systems: multi-agent workflows with LangGraph and MCP, retrieval pipelines, and the tracing and evaluation around them. More than five years as a software engineer shipping mobile and backend systems means the AI features I build are made to ship, not just to demo.</p>
         <div class="cta" id="hero-cta"></div>
         <div class="hero-links" id="hero-links"></div>
       </div>
 
-      <div class="graph" aria-label="Animated diagram of the Learning Coach agent workflow">
-        <div class="graph-top"><div class="dots"><i></i><i></i><i></i></div><span>learning-coach / workflow</span></div>
-        <svg viewBox="0 0 520 380" role="img" aria-label="Five agents connected in sequence with a Postgres checkpoint store">
-          <defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>
-          <path id="e1" class="edge flow" d="M260 62 V104"/>
-          <path id="e2" class="edge flow" d="M260 154 V196"/>
-          <path id="e3" class="edge flow" d="M260 246 C260 270 130 262 130 288"/>
-          <path id="e4" class="edge flow" d="M260 246 C260 270 390 262 390 288"/>
-          <path class="edge" d="M130 332 C130 352 260 346 260 336" stroke-dasharray="3 5"/>
-          <path class="edge" d="M390 332 C390 352 260 346 260 336" stroke-dasharray="3 5"/>
-          <g class="node"><rect x="170" y="14" width="180" height="48" rx="14"/><text x="260" y="36">Curriculum Planner</text><text class="sub" x="260" y="51">builds the plan</text></g>
-          <g class="node hold"><rect x="170" y="104" width="180" height="50" rx="14"/><text x="260" y="126">Human Approval</text><text class="sub" x="260" y="142">run pauses for a person</text></g>
-          <g class="node"><rect x="170" y="196" width="180" height="50" rx="14"/><text x="260" y="218">Explainer</text><text class="sub" x="260" y="234">teaches each topic</text></g>
-          <g class="node"><rect x="40" y="288" width="180" height="46" rx="14"/><text x="130" y="309">Quiz Generator</text><text class="sub" x="130" y="324">tests understanding</text></g>
-          <g class="node"><rect x="300" y="288" width="180" height="46" rx="14"/><text x="390" y="309">Progress Coach</text><text class="sub" x="390" y="324">tracks results</text></g>
+      <div class="graph" aria-label="Animated diagram of a production pipeline for an AI engineering project">
+        <div class="graph-top"><div class="dots"><i></i><i></i><i></i></div><span>ai-pipeline / production</span></div>
+        <svg viewBox="0 0 520 380" role="img" aria-label="Data is ingested and embedded, indexed, served by an agent service, then deployed and evaluated">
+          <defs><linearGradient id="eg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>
+          <path id="e1" class="edge flow" d="M240 38 H280"/>
+          <path id="e2" class="edge flow" d="M380 62 C380 84 260 82 260 104"/>
+          <path id="e3" class="edge flow" d="M260 150 V196"/>
+          <path id="e4" class="edge flow" d="M260 246 C260 270 120 262 120 288"/>
+          <path id="e5" class="edge flow" d="M260 246 C260 270 400 262 400 288"/>
+          <path class="edge" d="M220 311 H300" stroke-dasharray="3 5"/>
+          <g class="node"><rect x="40" y="14" width="200" height="48" rx="14"/><text x="140" y="36">Data sources</text><text class="sub" x="140" y="51">PDFs, policies, databases</text></g>
+          <g class="node"><rect x="280" y="14" width="200" height="48" rx="14"/><text x="380" y="36">Ingest and embed</text><text class="sub" x="380" y="51">parse, chunk, BGE-M3 vectors</text></g>
+          <g class="node"><rect x="150" y="104" width="220" height="46" rx="14"/><text x="260" y="125">Vector and graph index</text><text class="sub" x="260" y="140">Qdrant, Neo4j, PostgreSQL</text></g>
+          <g class="node"><rect x="130" y="196" width="260" height="50" rx="14"/><text x="260" y="218">Agent service (FastAPI)</text><text class="sub" x="260" y="234">LangGraph, MCP tools, ML model, human approval</text></g>
+          <g class="node"><rect x="20" y="288" width="200" height="46" rx="14"/><text x="120" y="309">Deploy</text><text class="sub" x="120" y="324">Docker, Cloud Run, Render</text></g>
+          <g class="node"><rect x="300" y="288" width="200" height="46" rx="14"/><text x="400" y="309">Evaluate and monitor</text><text class="sub" x="400" y="324">DeepEval, RAGAS, Langfuse</text></g>
           <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#e1"/></animateMotion></circle>
-          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#e2"/></animateMotion></circle>
-          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#e3"/></animateMotion></circle>
-          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#e4"/></animateMotion></circle>
-          <text x="260" y="372" style="fill:var(--soft);font:500 10.5px 'JetBrains Mono',monospace;text-anchor:middle">state checkpointed in PostgreSQL</text>
+          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s"><mpath href="#e2"/></animateMotion></circle>
+          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.1s"><mpath href="#e3"/></animateMotion></circle>
+          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.7s"><mpath href="#e4"/></animateMotion></circle>
+          <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.9s"><mpath href="#e5"/></animateMotion></circle>
+          <text x="260" y="358" style="fill:var(--soft);font:500 10.5px 'JetBrains Mono',monospace;text-anchor:middle">state checkpointed in PostgreSQL</text>
+          <text x="260" y="374" style="fill:var(--soft);font:500 10.5px 'JetBrains Mono',monospace;text-anchor:middle">LLM and tool calls traced with Langfuse</text>
         </svg>
-        <div class="graph-foot">A LangGraph workflow from my Learning Coach project. The run pauses for human approval and resumes from a saved checkpoint.</div>
+        <div class="graph-foot">The pipeline behind my AI projects: raw documents become an index, an agent with tools and human approval serves answers, and evaluation and tracing monitor it once it is deployed.</div>
       </div>
     </div>
 
@@ -416,6 +423,31 @@ const CLAIMS_FLOW = `
     <div class="graph-foot">Fraud risk and policy retrieval run in parallel. Missing fields pause the run until the claimant answers.</div>
   </div>`;
 
+const COACH_FLOW = `
+  <div class="graph mini" aria-label="Animated diagram of the Learning Coach agent workflow">
+    <div class="graph-top"><div class="dots"><i></i><i></i><i></i></div><span>learning-coach / workflow</span></div>
+    <svg viewBox="0 0 520 380" role="img" aria-label="Five agents connected in sequence with a Postgres checkpoint store">
+                <path id="l1" class="edge flow" d="M260 62 V104"/>
+      <path id="l2" class="edge flow" d="M260 154 V196"/>
+      <path id="l3" class="edge flow" d="M260 246 C260 270 130 262 130 288"/>
+      <path id="l4" class="edge flow" d="M260 246 C260 270 390 262 390 288"/>
+      <path class="edge" d="M130 332 C130 352 260 346 260 336" stroke-dasharray="3 5"/>
+      <path class="edge" d="M390 332 C390 352 260 346 260 336" stroke-dasharray="3 5"/>
+      <g class="node"><rect x="170" y="14" width="180" height="48" rx="14"/><text x="260" y="36">Curriculum Planner</text><text class="sub" x="260" y="51">builds the plan</text></g>
+      <g class="node hold"><rect x="170" y="104" width="180" height="50" rx="14"/><text x="260" y="126">Human Approval</text><text class="sub" x="260" y="142">run pauses for a person</text></g>
+      <g class="node"><rect x="170" y="196" width="180" height="50" rx="14"/><text x="260" y="218">Explainer</text><text class="sub" x="260" y="234">teaches each topic</text></g>
+      <g class="node"><rect x="40" y="288" width="180" height="46" rx="14"/><text x="130" y="309">Quiz Generator</text><text class="sub" x="130" y="324">tests understanding</text></g>
+      <g class="node"><rect x="300" y="288" width="180" height="46" rx="14"/><text x="390" y="309">Progress Coach</text><text class="sub" x="390" y="324">tracks results</text></g>
+      <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#l1"/></animateMotion></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#l2"/></animateMotion></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#l3"/></animateMotion></circle>
+      <circle class="pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#l4"/></animateMotion></circle>
+      <text x="260" y="372" style="fill:var(--soft);font:500 10.5px 'JetBrains Mono',monospace;text-anchor:middle">state checkpointed in PostgreSQL</text>
+    </svg>
+    <div class="graph-foot">Each step is its own agent. The run pauses for human approval and resumes from a saved checkpoint in Postgres.</div>
+  </div>`;
+const FLOWS = { claims: CLAIMS_FLOW, coach: COACH_FLOW };
+
 /* projects */
 document.getElementById("bento").innerHTML = SITE.projects.map((p,i) => {
   const d = `style="--d:${(i%3)*.08}s"`;
@@ -426,7 +458,7 @@ document.getElementById("bento").innerHTML = SITE.projects.map((p,i) => {
     ].filter(Boolean).join("");
     return `
     <article class="tile minor ${p.size} reveal" ${d}>
-      <p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+      <p class="kind">${esc(p.kind)}</p><h3>${esc(p.cardTitle || p.title)}</h3><p class="sum">${esc(p.summary)}</p>
       ${acts ? `<div class="links">${acts}</div>` : ""}
     </article>`;
   }
@@ -434,7 +466,7 @@ document.getElementById("bento").innerHTML = SITE.projects.map((p,i) => {
     <article class="tile ${p.size} reveal" ${d}>
       <p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
       <ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
-      ${p.flow ? CLAIMS_FLOW : ""}
+      ${p.flow ? FLOWS[p.flow] : ""}
       <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
       <div class="links">
         ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" ${ext}>Open live demo</a>` : ""}

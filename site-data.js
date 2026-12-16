@@ -43,7 +43,7 @@ const SITE = {
         "Asks the claimant for missing fields, pauses, and resumes from a Postgres checkpoint",
         "Has evaluation scripts for retrieval, extraction, clarification and RAGAS"
       ],
-      flow: true,
+      flow: "claims",
       stack: ["LangGraph","XGBoost","Qdrant","BM25","FastAPI","Streamlit","Postgres","Cloud Run"],
       cv: [
         "Built a five-step LangGraph workflow (intake, fraud risk, policy retrieval, adjudication, human escalation). LLMs run only where needed and the rest is rule-based, so every decision can be audited.",
@@ -55,7 +55,7 @@ const SITE = {
       repo: "https://github.com/OmarMohamed7/claims-triage"
     },
     {
-      size: "span3",
+      size: "span6 split",
       title: "Learning Coach",
       kind: "LangGraph multi-agent assistant · live on Render",
       summary: "Plans a curriculum, waits for human approval, then teaches and quizzes. Runs pause and resume because state is checkpointed in Postgres.",
@@ -65,6 +65,7 @@ const SITE = {
         "MCP tool servers for filesystem and memory access",
         "Delegates to a CrewAI agent across frameworks (A2A), traced with Langfuse"
       ],
+      flow: "coach",
       stack: ["LangGraph","MCP","A2A","CrewAI","PostgreSQL","Langfuse","Chainlit"],
       cv: [
         "Built a LangGraph workflow of five agents (Curriculum Planner, Human Approval, Explainer, Quiz Generator, Progress Coach) with PostgreSQL (Supabase) checkpointing for pause and resume and agent versioning.",
@@ -75,7 +76,7 @@ const SITE = {
       repo: "https://github.com/OmarMohamed7/Learning-Coach"
     },
     {
-      size: "span3",
+      size: "span6 wide",
       title: "Research Assistant",
       kind: "GraphRAG built from scratch · in progress",
       summary: "My own implementation of Microsoft's GraphRAG architecture over 148 machine learning papers. It answers questions with citations to the paper and page.",
@@ -116,6 +117,7 @@ const SITE = {
     {
       size: "span2", minor: true,
       title: "Customer Support Refund Agent - Agent Evaluation",
+      cardTitle: "Refund Agent Evaluation",
       kind: "Evaluation",
       summary: "A customer-support refund agent built with LangChain and Postgres, then evaluated with DeepEval.",
       stack: ["LangChain","PostgreSQL","Ollama","DeepEval"],
@@ -129,6 +131,7 @@ const SITE = {
     {
       size: "span2", minor: true,
       title: "Customer Churn Prediction",
+      cardTitle: "Churn Prediction",
       kind: "Data science",
       summary: "An end-to-end churn model with a Streamlit dashboard of churn drivers and feature importance.",
       stack: ["scikit-learn", "XGBoost", "Streamlit"],
@@ -142,6 +145,7 @@ const SITE = {
     {
       size: "span2", minor: true,
       title: "Question-Answering RAG Application",
+      cardTitle: "Question-Answering RAG",
       kind: "RAG",
       summary: "An async FastAPI service that answers questions from uploaded PDF and text files.",
       stack: ["FastAPI", "OpenAI", "Qdrant", "PostgreSQL"],
@@ -157,6 +161,7 @@ const SITE = {
     {
       size: "span3", minor: true,
       title: "Agentic Retail Intelligence Platform",
+      cardTitle: "Retail Intelligence Agent",
       kind: "Agents",
       summary: "A multi-agent workflow that routes retail questions across RAG, SQL and hybrid retrieval.",
       stack: ["LangGraph", "NL-to-SQL", "Ollama"],
